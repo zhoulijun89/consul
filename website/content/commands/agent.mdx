@@ -540,10 +540,10 @@ information.
   This overrides the default server RPC port 8300. This is available in Consul 1.2.2
   and later.
 
-- `-non-voting-server` ((#\_non_voting_server)) <EnterpriseAlert inline /> - **This field
+- `-non-voting-server` ((#\_non_voting_server)) - **This field
   is deprecated in Consul 1.9.1. See the [`-read-replica`](#_read_replica) flag instead.**
 
-- `-read-replica` ((#\_read_replica)) <EnterpriseAlert inline /> - This
+- `-read-replica` ((#\_read_replica)) - This
   flag is used to make the server not participate in the Raft quorum, and have it
   only receive the data replication stream. This can be used to add read scalability
   to a cluster in cases where a high volume of reads to servers are needed.

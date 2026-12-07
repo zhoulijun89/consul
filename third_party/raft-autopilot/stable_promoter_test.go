@@ -47,9 +47,18 @@ func TestStablePromoter_CalculatePromotionsAndDemotions(t *testing.T) {
 					StableSince: time.Now().Add(-20 * time.Second),
 				},
 			},
-			// healthy stable non-voter - will not promote
+			// healthy stable non-voter - will promote
 			"f536ec02-f859-4e61-a484-c1e6a085ce46": {
 				State: RaftNonVoter,
+				Health: ServerHealth{
+					Healthy:     true,
+					StableSince: time.Now().Add(-11 * time.Second),
+				},
+			},
+			// configured permanent non-voter - will not promote
+			"10470d41-36b1-4e85-a474-7bc1c61a328c": {
+				Server: Server{PermanentNonVoter: true},
+				State:  RaftNonVoter,
 				Health: ServerHealth{
 					Healthy:     true,
 					StableSince: time.Now().Add(-11 * time.Second),
@@ -82,7 +91,9 @@ func TestStablePromoter_CalculatePromotionsAndDemotions(t *testing.T) {
 		},
 	}
 
-	expected := RaftChanges{}
+	expected := RaftChanges{
+		Promotions: []raft.ServerID{"f536ec02-f859-4e61-a484-c1e6a085ce46"},
+	}
 
 	var promoter StablePromoter
 	conf := &Config{ServerStabilizationTime: 10 * time.Second}

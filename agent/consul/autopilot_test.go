@@ -363,7 +363,7 @@ func TestAutopilot_CleanupStaleRaftServer(t *testing.T) {
 	}
 }
 
-func TestAutopilot_KeepNonVoter(t *testing.T) {
+func TestAutopilot_KeepConfiguredNonVoter(t *testing.T) {
 	if testing.Short() {
 		t.Skip("too slow for testing.Short")
 	}
@@ -389,6 +389,7 @@ func TestAutopilot_KeepNonVoter(t *testing.T) {
 	dir2, s2 := testServerWithConfig(t, func(c *Config) {
 		c.Datacenter = "dc1"
 		c.Bootstrap = false
+		c.ReadReplica = true
 		c.RaftConfig.ProtocolVersion = 3
 	})
 	defer os.RemoveAll(dir2)

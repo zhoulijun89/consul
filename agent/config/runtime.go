@@ -860,7 +860,7 @@ type RuntimeConfig struct {
 	NodeMeta map[string]string
 
 	// ReadReplica is whether this server will act as a non-voting member
-	// of the cluster to help provide read scalability. (Enterprise-only)
+	// of the cluster to help provide read scalability.
 	//
 	// hcl: non_voting_server = (true|false)
 	// flag: -non-voting-server

@@ -430,7 +430,7 @@ The page provides reference information for general parameters in a Consul agent
   This is to protect clusters from instability caused by decommissioned servers accidentally being started again.
   The default value is 168h (equal to 7d) and the minimum value is 6h.
 
-- `read_replica`((#\_read_replica)) <EnterpriseAlert inline /> - This
+- `read_replica`((#\_read_replica)) - This
   parameter makes the server not participate in the Raft quorum, and have it
   only receive the data replication stream. This can be used to add read scalability
   to a cluster in cases where a high volume of reads to servers are needed.
